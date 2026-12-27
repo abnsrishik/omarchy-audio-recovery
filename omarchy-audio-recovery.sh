@@ -52,7 +52,15 @@ is_arch_based() {
 
 on_error() {
     local status=$?
+
     error "The script stopped at line ${BASH_LINENO[0]:-unknown} (exit ${status})."
+
+    if [[ -n "${BACKUP:-}" ]]; then
+        error "A configuration backup is available at: ${BACKUP}"
+        error "To restore it, run:"
+        error "  $0 --rollback ${BACKUP}"
+    fi
+
     error "Do not reboot until you have reviewed the error and current configuration."
     exit "$status"
 }
