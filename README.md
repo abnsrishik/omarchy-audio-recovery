@@ -1,5 +1,7 @@
 # Omarchy Audio Recovery
 
+![CI](https://github.com/abnsrishik/omarchy-audio-recovery/actions/workflows/ci.yml/badge.svg?branch=main)
+
 A small, safety-conscious recovery utility for a specific Intel SOF/ALSA configuration issue observed on Omarchy (Arch Linux).
 
 > **Important:** This is not a universal Linux audio repair tool. It only handles one configuration condition: an active `snd-intel-dspcfg` option forcing `dsp_driver=1` in `/etc/modprobe.d/alsa-base.conf`. It should only be used when that setting is relevant to the system being diagnosed.
