@@ -34,7 +34,7 @@ This release does not support Fedora, Ubuntu, Debian, or distributions using a d
 Clone the repository:
 
 ```bash
-git clone https://github.com/<YOUR-GITHUB-USERNAME>/omarchy-audio-recovery.git
+git clone https://github.com/abnsrishik/omarchy-audio-recovery.git
 cd omarchy-audio-recovery
 ```
 
