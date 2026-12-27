@@ -4,7 +4,7 @@
 set -Eeuo pipefail
 
 VERSION="0.1.0"
-CONFIG="/etc/modprobe.d/alsa-base.conf"
+CONFIG="${OMARCHY_AUDIO_RECOVERY_CONFIG:-/etc/modprobe.d/alsa-base.conf}"
 BACKUP=""
 APPLY=0
 ROLLBACK=""
