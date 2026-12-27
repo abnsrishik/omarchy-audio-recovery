@@ -87,11 +87,11 @@ Rollback restores the selected backup and rebuilds initramfs. Reboot manually af
 
 ## Known limitations
 
-- The original recovery procedure was validated on one Omarchy laptop configuration. Broad hardware compatibility has not yet been established.
+- The original workaround was successfully tested on one HP 15s laptop using an Intel SOF audio controller and Realtek ALC236 codec. Compatibility with other hardware configurations has not been established.
 - The utility does not diagnose all ALSA, SOF, PipeWire, WirePlumber, codec, firmware, or hardware failures.
 - It does not automatically identify whether the forced driver setting is the cause of a user's audio failure. Users should collect diagnostics and establish that the setting is relevant before applying the change.
 - It expects the exact configuration file path and `mkinitcpio` workflow used by Arch-based systems.
-- The original workaround was successfully tested on one HP laptop using an Intel SOF audio controller and Realtek ALC236 codec. It has not been validated across other hardware configurations.
+
 
 ## Contributing
 
