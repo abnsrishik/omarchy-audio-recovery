@@ -1,0 +1,36 @@
+
+name: Omarchy Audio Recovery CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Arch Linux - ShellCheck and recovery tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run tests inside Arch Linux
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/workspace" \
+            -w /workspace \
+            archlinux:latest \
+            bash -euc '
+              pacman -Syu --noconfirm shellcheck
+
+              echo "Running ShellCheck..."
+              shellcheck omarchy-audio-recovery.sh tests/*.sh
+
+              echo "Running syntax checks..."
+              bash tests/check-syntax.sh
+
+              echo "Running recovery tests..."
+              bash tests/test-recovery.sh
+            '
