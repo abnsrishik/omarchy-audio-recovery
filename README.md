@@ -82,6 +82,8 @@ Rollback restores the selected backup and rebuilds initramfs. Reboot manually af
 - The script does not install packages or reboot automatically.
 - If the setting is absent, the script exits without guessing or changing other configuration.
 - Review the script before running it with elevated privileges.
+- Applying the change modifies the system's ALSA module configuration and rebuilds the initramfs. Save important work before proceeding.
+- If the initramfs rebuild fails, do not reboot until the system configuration has been reviewed.
 
 ## Known limitations
 
@@ -89,6 +91,7 @@ Rollback restores the selected backup and rebuilds initramfs. Reboot manually af
 - The utility does not diagnose all ALSA, SOF, PipeWire, WirePlumber, codec, firmware, or hardware failures.
 - It does not automatically identify whether the forced driver setting is the cause of a user's audio failure. Users should collect diagnostics and establish that the setting is relevant before applying the change.
 - It expects the exact configuration file path and `mkinitcpio` workflow used by Arch-based systems.
+- The original workaround was successfully tested on one HP laptop using an Intel SOF audio controller and Realtek ALC236 codec. It has not been validated across other hardware configurations.
 
 ## Contributing
 
